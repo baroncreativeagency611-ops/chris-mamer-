@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Mamer | Entrepreneur & ERP Consultant</title>
+  <meta name="description" content="Christopher Mamer — Entrepreneur, ERP Consultant, Sales & Marketing Professional. Juba, South Sudan." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===================================================
+       ROOT & RESET
+    =================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:         #C9A84C;
+      --gold-light:   #E8C97A;
+      --gold-dark:    #9A7A30;
+      --gold-faint:   #2a2010;
+      --black:        #060606;
+      --bg:           #090909;
+      --surface:      #0F0F0F;
+      --surface-2:    #161616;
+      --surface-3:    #1C1C1C;
+      --border:       rgba(201,168,76,0.15);
+      --border-md:    rgba(201,168,76,0.35);
+      --border-hi:    rgba(201,168,76,0.6);
+      --text:         #F2EFE8;
+      --text-dim:     #A89F8C;
+      --text-faint:   #524D45;
+      --nav-h:        70px;
+      --radius:       16px;
+      --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ===================================================
+       SCROLLBAR
+    =================================================== */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ===================================================
+       NOISE TEXTURE OVERLAY
+    =================================================== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ===================================================
+       NAVIGATION
+    =================================================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 5%;
+      z-index: 1000;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(6,6,6,0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      flex: 1;
+    }
+    .nav-logo span { color: var(--text-dim); font-weight: 400; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      margin-left: 20px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #080808 !important;
+      font-weight: 700 !important;
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-size: 11px !important;
+      letter-spacing: 1.5px;
+      transition: all 0.25s var(--ease) !important;
+      box-shadow: 0 2px 16px rgba(201,168,76,0.2);
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(201,168,76,0.35) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all 0.3s var(--ease);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: rgba(6,6,6,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 5% 32px;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 999;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: all 0.3s var(--ease);
+    }
+    .mobile-nav.open {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .mobile-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* ===================================================
+       HERO SECTION
+    =================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: calc(var(--nav-h) + 40px) 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient background glows */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; left: -10%;
+      width: 70%; height: 80%;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%; right: -5%;
+      width: 50%; height: 60%;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1200px; width: 100%; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* Left: Text */
+    .hero-text {}
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 30px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulse-dot 2s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 8px var(--gold); }
+      50% { box-shadow: 0 0 16px var(--gold), 0 0 30px rgba(201,168,76,0.3); }
+    }
+    .hero-eyebrow span {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .hero-name .gold-text {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .hero-title strong { color: var(--gold-light); font-weight: 600; }
+
+    .hero-tagline {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-dim);
+      line-height: 1.7;
+      border-left: 2px solid var(--gold-dark);
+      padding-left: 20px;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #060606;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 15px 32px;
+      border-radius: 8px;
+      transition: all 0.28s var(--ease);
+      box-shadow: 0 4px 24px rgba(201,168,76,0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(201,168,76,0.4);
+      filter: brightness(1.07);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-md);
+      transition: all 0.28s var(--ease);
+    }
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: var(--border-hi);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 36px;
+    }
+    .stat {}
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+    }
+
+    /* Right: Photo */
+    .hero-photo-wrap {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(420px, 100%);
+    }
+
+    /* Decorative corner lines */
+    .photo-frame::before,
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+    }
+    .photo-frame::before {
+      top: -12px; left: -12px;
+      width: 60px; height: 60px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+      border-radius: 4px 0 0 0;
+    }
+    .photo-frame::after {
+      bottom: -12px; right: -12px;
+      width: 60px; height: 60px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      border-radius: 0 0 4px 0;
+    }
+
+    /* Glow ring behind photo */
+    .photo-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 65%);
+      border-radius: var(--radius);
+      z-index: 0;
+      animation: glow-pulse 4s ease infinite;
+    }
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .photo-img {
+      position: relative; z-index: 1;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-md);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.1);
+      filter: contrast(1.02) brightness(0.97);
+    }
+
+    /* Floating badge */
+    .photo-badge {
+      position: absolute;
+      bottom: 24px; left: -20px;
+      z-index: 3;
+      background: rgba(9,9,9,0.92);
+      border: 1px solid var(--border-md);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .badge-icon {
+      width: 38px; height: 38px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #060606;
+      flex-shrink: 0;
+    }
+    .badge-text {}
+    .badge-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .badge-sub { font-size: 10px; color: var(--text-faint); letter-spacing: 0.5px; margin-top: 2px; }
+
+    .photo-badge-2 {
+      position: absolute;
+      top: 32px; right: -20px;
+      z-index: 3;
+      background: rgba(9,9,9,0.92);
+      border: 1px solid var(--border-md);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .badge-2-num {
+      font-family: 'Cinzel', serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .badge-2-label {
+      font-size: 9px; color: var(--text-faint);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ===================================================
+       SECTION SHARED
+    =================================================== */
+    section {
+      position: relative; z-index: 1;
+      padding: 100px 5%;
+    }
+
+    .section-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold-dark);
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-heading .accent { color: var(--gold); }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* Gold divider line */
+    .gold-line {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 2px;
+      margin: 20px 0 50px;
+    }
+
+    /* ===================================================
+       ABOUT SECTION
+    =================================================== */
+    #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-img-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(6,6,6,0.6) 100%);
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      filter: grayscale(15%);
+      transition: filter 0.4s;
+    }
+    .about-img-frame:hover .about-img { filter: grayscale(0%); }
+
+    .about-tag {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #060606;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 22px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+      z-index: 2;
+    }
+
+    .about-content {}
+
+    .about-bio {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+    .about-bio strong { color: var(--text); font-weight: 600; }
+
+    .about-vision {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+    .about-vision-label {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .about-vision p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .about-roles {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .role-tag {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12px; font-weight: 500;
+      color: var(--text-dim);
+      transition: all 0.25s var(--ease);
+    }
+    .role-tag i { color: var(--gold); font-size: 12px; }
+    .role-tag:hover {
+      border-color: var(--border-md);
+      color: var(--text);
+      background: var(--surface-3);
+    }
+
+    /* ===================================================
+       SERVICES SECTION
+    =================================================== */
+    #services {}
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all 0.32s var(--ease);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease);
+    }
+    .service-card:hover {
+      border-color: var(--border-md);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.08);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: var(--gold-faint);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: var(--gold);
+      margin-bottom: 20px;
+      transition: all 0.3s var(--ease);
+    }
+    .service-card:hover .service-icon {
+      background: rgba(201,168,76,0.15);
+      box-shadow: 0 0 20px rgba(201,168,76,0.2);
+    }
+
+    .service-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15px; font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .service-desc {
+      font-size: 13px;
+      color: var(--text-faint);
+      line-height: 1.7;
+    }
+
+    /* ===================================================
+       CONTACT SECTION
+    =================================================== */
+    #contact { background: var(--surface); border-top: 1px solid var(--border); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      display: flex; flex-direction: column; gap: 16px;
+      margin-top: 8px;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-decoration: none;
+      transition: all 0.28s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .contact-item::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transition: transform 0.28s var(--ease);
+    }
+    .contact-item:hover {
+      border-color: var(--border-md);
+      transform: translateX(6px);
+      background: var(--surface-3);
+    }
+    .contact-item:hover::after { transform: scaleY(1); }
+
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--gold-faint);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: var(--gold);
+      flex-shrink: 0;
+      transition: all 0.28s var(--ease);
+    }
+    .contact-item:hover .contact-item-icon {
+      background: rgba(201,168,76,0.15);
+    }
+
+    .contact-item-body { flex: 1; min-width: 0; }
+    .contact-item-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-faint); margin-bottom: 3px;
+    }
+    .contact-item-value {
+      font-size: 14px; font-weight: 500;
+      color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--text-faint);
+      font-size: 13px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { color: var(--gold); background: rgba(201,168,76,0.08); }
+    .copy-btn.copied { color: #52c97d; }
+
+    /* Contact form panel */
+    .contact-form-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .contact-form-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px; font-weight: 600;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .contact-form-sub {
+      font-size: 13px; color: var(--text-faint);
+      margin-bottom: 28px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-faint); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--border-md); }
+    .form-group textarea { height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #060606;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      padding: 15px;
+      border-radius: 8px;
+      transition: all 0.28s var(--ease);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.2);
+      margin-top: 4px;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+      filter: brightness(1.07);
+    }
+
+    /* ===================================================
+       SOCIAL SECTION
+    =================================================== */
+    #social {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .social-header { text-align: center; margin-bottom: 56px; }
+    .social-header .section-label { justify-content: center; }
+    .social-header .gold-line { margin-left: auto; margin-right: auto; }
+    .social-header .section-sub { margin: 0 auto; text-align: center; }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .social-card {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .social-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--platform-color, var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .social-card:hover {
+      border-color: var(--border-md);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .social-card:hover::after { transform: scaleX(1); }
+
+    .social-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      color: var(--platform-color, var(--gold));
+      transition: all 0.3s var(--ease);
+    }
+    .social-card:hover .social-card-icon {
+      background: rgba(201,168,76,0.08);
+    }
+
+    .social-card-info { flex: 1; min-width: 0; }
+    .social-card-name {
+      font-size: 14px; font-weight: 600;
+      color: var(--text); margin-bottom: 3px;
+    }
+    .social-card-handle {
+      font-size: 12px; color: var(--text-faint);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .social-card-arrow {
+      color: var(--text-faint);
+      font-size: 14px;
+      transition: all 0.25s var(--ease);
+      flex-shrink: 0;
+    }
+    .social-card:hover .social-card-arrow {
+      color: var(--platform-color, var(--gold));
+      transform: translateX(4px);
+    }
+
+    .social-card.linkedin  { --platform-color: #0A66C2; }
+    .social-card.facebook  { --platform-color: #1877F2; }
+    .social-card.instagram { --platform-color: #E1306C; }
+    .social-card.twitter   { --platform-color: #1DA1F2; }
+    .social-card.whatsapp  { --platform-color: #25D366; }
+    .social-card.tiktok    { --platform-color: #EE1D52; }
+
+    /* ===================================================
+       SAVE CONTACT / CTA BANNER
+    =================================================== */
+    #cta {
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 700px; margin: 0 auto;
+      position: relative;
+    }
+
+    .cta-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-size: 10px; letter-spacing: 4px;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .cta-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .cta-sub {
+      font-size: 15px; color: var(--text-dim);
+      line-height: 1.7; margin-bottom: 40px;
+    }
+
+    .cta-buttons {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .save-card {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 13px; font-weight: 500;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      width: fit-content; margin: 0 auto;
+    }
+    .save-card:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--border-md);
+      transform: translateY(-2px);
+    }
+    .save-card i { font-size: 15px; }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 28px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 13px; letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .footer-brand span { color: var(--text-faint); font-weight: 400; }
+
+    .footer-copy {
+      font-size: 12px; color: var(--text-faint);
+    }
+
+    /* ===================================================
+       TOAST
+    =================================================== */
+    .toast {
+      position: fixed;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--surface-3);
+      border: 1px solid var(--border-md);
+      color: var(--gold-light);
+      font-size: 13px; font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 30px;
+      display: flex; align-items: center; gap: 9px;
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s var(--ease);
+      z-index: 9999;
+      white-space: nowrap;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast i { color: var(--gold); }
+
+    /* ===================================================
+       SCROLL ANIMATIONS
+    =================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===================================================
+       RESPONSIVE
+    =================================================== */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+      .hero-photo-wrap { order: -1; }
+      .photo-frame { width: min(360px, 80%); margin: 0 auto; }
+      .photo-badge { left: 0; bottom: 16px; }
+      .photo-badge-2 { right: 0; top: 16px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { display: none; }
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 62px; }
+      section { padding: 70px 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 24px 20px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .stat-divider { width: 40px; height: 1px; }
+      .photo-badge, .photo-badge-2 { display: none; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================
+       NAVIGATION
+  =================================================== -->
+  <nav id="navbar">
+    <div class="nav-logo">BARON <span>CONNECT</span> · <span style="font-size:11px;letter-spacing:2px;color:var(--gold-dark);">DIGITAL CARD</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:chrismamer0819@gmail.com" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about"    onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#social"   onclick="closeMenu()">Social</a>
+    <a href="#contact"  onclick="closeMenu()">Contact</a>
+    <a href="mailto:chrismamer0819@gmail.com" onclick="closeMenu()">Let's Talk →</a>
+  </div>
+
+  <!-- ===================================================
+       HERO
+  =================================================== -->
+  <section id="hero">
+    <div class="hero-inner">
+
+      <!-- Left text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>Baron Connect · Digital Card</span>
+        </div>
+
+        <h1 class="hero-name">
+          Christopher<br>
+          <span class="gold-text">Mamer</span>
+        </h1>
+
+        <p class="hero-title">
+          <strong>Founder — Alpha Dynasty Team</strong> &nbsp;·&nbsp;
+          ERP Consultant &nbsp;·&nbsp; Sales & Marketing Professional
+        </p>
+
+        <p class="hero-tagline">
+          Empowering People. Building Businesses. Creating Impact.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            <i class="fas fa-paper-plane"></i> Get In Touch
+          </a>
+          <a href="#services" class="btn-outline">
+            <i class="fas fa-briefcase"></i> View Services
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Services</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Roles</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-num">SSN</div>
+            <div class="stat-label">Juba, S. Sudan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right photo -->
+      <div class="hero-photo-wrap">
+        <div class="photo-frame">
+          <div class="photo-glow"></div>
+          <img
+            src="WhatsApp Image 2026-08-20 at 13.34.34.jpeg"
+            alt="Christopher Mamer"
+            class="photo-img"
+            onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+          />
+          <!-- Fallback if image file not found -->
+          <div id="photo-fallback" style="display:none; width:100%; aspect-ratio:3/4; background:linear-gradient(145deg,#1a1810,#0e0d0a); border-radius:var(--radius); border:1px solid var(--border-md); align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:72px; font-weight:700; color:var(--gold); position:relative; z-index:1;">CM</div>
+
+          <!-- Floating badges -->
+          <div class="photo-badge">
+            <div class="badge-icon"><i class="fas fa-crown"></i></div>
+            <div class="badge-text">
+              <div class="badge-title">Alpha Dynasty</div>
+              <div class="badge-sub">Founder & Leader</div>
+            </div>
+          </div>
+
+          <div class="photo-badge-2">
+            <div class="badge-2-num">ERP</div>
+            <div class="badge-2-label">Certified</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================
+       ABOUT
+  =================================================== -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <!-- Photo col (desktop only) -->
+        <div class="about-img-wrap reveal">
+          <div class="about-img-frame">
+            <img
+              src="WhatsApp Image 2026-08-20 at 13.34.34.jpeg"
+              alt="Christopher Mamer"
+              class="about-img"
+              onerror="this.parentElement.parentElement.style.display='none';"
+            />
+          </div>
+          <div class="about-tag">Juba · South Sudan</div>
+        </div>
+
+        <!-- Text col -->
+        <div class="about-content">
+          <span class="section-label">About Me</span>
+          <h2 class="section-heading">Who is<br><span class="accent">Christopher Mamer?</span></h2>
+          <div class="gold-line"></div>
+
+          <p class="about-bio reveal reveal-delay-1">
+            <strong>Christopher Mamer</strong> is an entrepreneur and business development professional
+            based in Juba, South Sudan. He is passionate about business growth, leadership,
+            sales & marketing, personal development, and digital business solutions.
+          </p>
+          <p class="about-bio reveal reveal-delay-2">
+            Through his company <strong>Alpha Dynasty Team</strong>, Christopher helps individuals
+            and businesses improve their performance through strategic business development,
+            ERP consulting, leadership training, and cutting-edge digital solutions.
+          </p>
+
+          <div class="about-vision reveal reveal-delay-3">
+            <div class="about-vision-label">Vision</div>
+            <p>
+              Build a powerful network that empowers people to grow, lead, and thrive —
+              creating a lasting legacy of leadership, impact, and progressive success.
+            </p>
+          </div>
+
+          <div class="about-roles reveal reveal-delay-4">
+            <div class="role-tag"><i class="fas fa-crown"></i> Founder — Alpha Dynasty Team</div>
+            <div class="role-tag"><i class="fas fa-server"></i> Business & ERP Consultant</div>
+            <div class="role-tag"><i class="fas fa-bullhorn"></i> Sales & Marketing Pro</div>
+            <div class="role-tag"><i class="fas fa-users"></i> Leadership Trainer</div>
+            <div class="role-tag"><i class="fas fa-rocket"></i> Entrepreneur</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SERVICES
+  =================================================== -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="services-header">
+        <div>
+          <span class="section-label">What I Offer</span>
+          <h2 class="section-heading">Core <span class="accent">Services</span></h2>
+          <div class="gold-line" style="margin-bottom:0;"></div>
+        </div>
+        <p class="section-sub" style="max-width:360px; text-align:right;">
+          From strategy to execution — I bring the expertise to grow your business at every stage.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="service-title">Business Consulting</div>
+          <p class="service-desc">Strategic advisory to help businesses identify opportunities, solve challenges, and achieve sustainable growth.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon"><i class="fas fa-server"></i></div>
+          <div class="service-title">ERP Consulting & Implementation</div>
+          <p class="service-desc">End-to-end ERP solutions — from selection and customisation to full deployment and staff training.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+          <div class="service-title">Sales & Marketing</div>
+          <p class="service-desc">Powerful sales strategies and marketing campaigns that generate leads, build brands, and drive revenue.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon"><i class="fas fa-rocket"></i></div>
+          <div class="service-title">Business Development</div>
+          <p class="service-desc">Identifying partnerships, new markets, and growth pathways to scale your business to the next level.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <div class="service-title">Leadership & Personal Dev</div>
+          <p class="service-desc">Transformational training programs that build confident leaders and high-performing teams.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-5">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <div class="service-title">Digital Business Solutions</div>
+          <p class="service-desc">Leveraging technology and digital tools to modernise operations and amplify your business impact.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       SOCIAL
+  =================================================== -->
+  <section id="social">
+    <div class="section-inner">
+      <div class="social-header">
+        <span class="section-label">Find Me Online</span>
+        <h2 class="section-heading">Connect on <span class="accent">Social</span></h2>
+        <div class="gold-line"></div>
+        <p class="section-sub">Follow along, drop a message, or connect across any platform.</p>
+      </div>
+
+      <div class="social-grid">
+
+        <a href="https://www.linkedin.com/in/chris-mamer-a13711421" target="_blank" rel="noopener" class="social-card linkedin reveal">
+          <div class="social-card-icon"><i class="fab fa-linkedin"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">LinkedIn</div>
+            <div class="social-card-handle">chris-mamer-a13711421</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+        <a href="https://www.facebook.com/share/1DsyP16pud/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-card facebook reveal reveal-delay-1">
+          <div class="social-card-icon"><i class="fab fa-facebook"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">Facebook</div>
+            <div class="social-card-handle">Christopher Mamer</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+        <a href="https://www.instagram.com/chris_mamer101?igsi=MXF4bW13N25vcGF5dg%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-card instagram reveal reveal-delay-2">
+          <div class="social-card-icon"><i class="fab fa-instagram"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">Instagram</div>
+            <div class="social-card-handle">@chris_mamer101</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+        <a href="https://x.com/chris_mamer?s=11" target="_blank" rel="noopener" class="social-card twitter reveal reveal-delay-3">
+          <div class="social-card-icon"><i class="fa-brands fa-x-twitter"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">X (Twitter)</div>
+            <div class="social-card-handle">@chris_mamer</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+        <a href="https://wa.me/message/TR3R6DXGJ5QQL1" target="_blank" rel="noopener" class="social-card whatsapp reveal reveal-delay-4">
+          <div class="social-card-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">WhatsApp</div>
+            <div class="social-card-handle">Direct Message</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@chrismamer101" target="_blank" rel="noopener" class="social-card tiktok reveal reveal-delay-5">
+          <div class="social-card-icon"><i class="fab fa-tiktok"></i></div>
+          <div class="social-card-info">
+            <div class="social-card-name">TikTok</div>
+            <div class="social-card-handle">@chrismamer101</div>
+          </div>
+          <i class="fas fa-arrow-right social-card-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       CONTACT
+  =================================================== -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-layout">
+
+        <!-- Left: Info -->
+        <div>
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-heading">Let's Build<br><span class="accent">Something Great</span></h2>
+          <div class="gold-line"></div>
+          <p class="section-sub" style="margin-bottom: 32px;">
+            Open to business opportunities, consulting, partnerships, training, and collaborations. Reach out directly.
+          </p>
+
+          <div class="contact-info-list">
+
+            <a href="tel:+211929090077" class="contact-item reveal">
+              <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value">+211 929 090 077</div>
+              </div>
+              <button class="copy-btn" onclick="copyText(event,'+211929090077')" title="Copy"><i class="far fa-copy"></i></button>
+            </a>
+
+            <a href="https://wa.me/211987100101" target="_blank" rel="noopener" class="contact-item reveal reveal-delay-1">
+              <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">WhatsApp</div>
+                <div class="contact-item-value">+211 987 100 101</div>
+              </div>
+              <button class="copy-btn" onclick="copyText(event,'+211987100101')" title="Copy"><i class="far fa-copy"></i></button>
+            </a>
+
+            <a href="mailto:chrismamer0819@gmail.com" class="contact-item reveal reveal-delay-2">
+              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">chrismamer0819@gmail.com</div>
+              </div>
+              <button class="copy-btn" onclick="copyText(event,'chrismamer0819@gmail.com')" title="Copy"><i class="far fa-copy"></i></button>
+            </a>
+
+            <div class="contact-item reveal reveal-delay-3" style="cursor:default;">
+              <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-item-body">
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-value">Juba, South Sudan</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-wrap reveal">
+          <div class="contact-form-title">Send a Message</div>
+          <div class="contact-form-sub">I'll get back to you within 24 hours.</div>
+
+          <form onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="Business Consulting Enquiry" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell me about your project or enquiry…" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       CTA BANNER
+  =================================================== -->
+  <section id="cta">
+    <div class="section-inner">
+      <div class="cta-inner">
+        <div class="cta-glow"></div>
+        <div class="cta-label">
+          <i class="fas fa-crown" style="color:var(--gold);font-size:11px;"></i>
+          Baron Connect
+        </div>
+        <h2 class="cta-heading">Ready to Grow Together?</h2>
+        <p class="cta-sub">
+          Whether you need ERP implementation, sales strategy, leadership training, or digital solutions —
+          Christopher Mamer is the partner you need.
+        </p>
+        <div class="cta-buttons">
+          <a href="mailto:chrismamer0819@gmail.com" class="btn-primary">
+            <i class="fas fa-envelope"></i> Email Christopher
+          </a>
+          <a href="https://wa.me/message/TR3R6DXGJ5QQL1" target="_blank" rel="noopener" class="btn-outline">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        <button class="save-card" onclick="saveContact()">
+          <i class="fas fa-address-book"></i>
+          Save Contact to Phone
+          <i class="fas fa-download"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       FOOTER
+  =================================================== -->
+  <footer>
+    <div class="footer-brand">BARON <span>CONNECT</span></div>
+    <div class="footer-copy">© 2026 Christopher Mamer · All rights reserved · A product of <span style="color:var(--gold);">Baron Creative Agency</span></div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- ===================================================
+       JAVASCRIPT
+  =================================================== -->
+  <script>
+    // ── Navbar scroll effect ──────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Mobile menu ──────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    function toggleMenu() {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Scroll reveal ────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Hero is always visible
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+
+    // ── Active nav link on scroll ─────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+      });
+    }, { passive: true });
+
+    // ── Copy to clipboard ────────────────────────────
+    function copyText(e, text) {
+      e.preventDefault(); e.stopPropagation();
+      const btn = e.currentTarget;
+
+      const write = () => {
+        const icon = btn.querySelector('i');
+        icon.className = 'fas fa-check';
+        btn.classList.add('copied');
+        showToast('Copied: ' + text);
+        setTimeout(() => { icon.className = 'far fa-copy'; btn.classList.remove('copied'); }, 2200);
+      };
+
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(write).catch(() => fallback(text, write));
+      } else {
+        fallback(text, write);
+      }
+    }
+
+    function fallback(text, cb) {
+      const el = Object.assign(document.createElement('textarea'), {
+        value: text, style: 'position:fixed;opacity:0;pointer-events:none;'
+      });
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); cb(); } catch {}
+      document.body.removeChild(el);
+    }
+
+    // ── Toast ─────────────────────────────────────────
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── Save Contact (vCard) ──────────────────────────
+    function saveContact() {
+      const vcard = [
+        'BEGIN:VCARD','VERSION:3.0',
+        'FN:Christopher Mamer',
+        'N:Mamer;Christopher;;;',
+        'ORG:Alpha Dynasty Team',
+        'TITLE:Entrepreneur & ERP Consultant',
+        'TEL;TYPE=CELL:+211929090077',
+        'TEL;TYPE=CELL,MSG:+211987100101',
+        'EMAIL:chrismamer0819@gmail.com',
+        'ADR;TYPE=WORK:;;Juba;;; ;South Sudan',
+        'URL:https://www.linkedin.com/in/chris-mamer-a13711421',
+        'X-SOCIALPROFILE;type=facebook:https://www.facebook.com/share/1DsyP16pud/',
+        'X-SOCIALPROFILE;type=instagram:https://www.instagram.com/chris_mamer101',
+        'X-SOCIALPROFILE;type=twitter:https://x.com/chris_mamer',
+        'X-SOCIALPROFILE;type=tiktok:https://www.tiktok.com/@chrismamer101',
+        'NOTE:Empowering People. Building Businesses. Creating Impact.',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const url = URL.createObjectURL(new Blob([vcard], { type: 'text/vcard;charset=utf-8' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: 'Christopher-Mamer.vcf' });
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('Contact saved to phone!');
+    }
+
+    // ── Contact form ──────────────────────────────────
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const fname   = document.getElementById('fname').value;
+      const email   = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value || 'Message from Digital Card';
+      const message = document.getElementById('message').value;
+
+      const body = encodeURIComponent(`Hi Christopher,\n\nMy name is ${fname}.\n\n${message}\n\nBest regards,\n${fname}\n${email}`);
+      const sub  = encodeURIComponent(subject);
+      window.location.href = `mailto:chrismamer0819@gmail.com?subject=${sub}&body=${body}`;
+      showToast('Opening your email client…');
+    }
+
+    // ── Smooth anchor offset (account for fixed navbar) ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 70;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
